@@ -1,0 +1,286 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: api-gateway-service
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/api/v1/ventas/**]':
+                allowedOrigins:
+                  - ${LANDING_ORIGIN:http://localhost:4200}
+                allowedMethods:
+                  - GET
+                  - POST
+                  - OPTIONS
+                allowedHeaders:
+                  - Authorization
+                  - X-Negocio-Codigo
+                  - Content-Type
+                maxAge: 3600
+              '[/api/v1/mi-cuenta/**]':
+                allowedOrigins:
+                  - ${LANDING_ORIGIN:http://localhost:4200}
+                allowedMethods:
+                  - GET
+                  - PUT
+                  - OPTIONS
+                allowedHeaders:
+                  - Authorization
+                  - X-Negocio-Codigo
+                  - Content-Type
+                maxAge: 3600
+              '[/api/v1/mis-solicitudes/**]':
+                allowedOrigins:
+                  - ${LANDING_ORIGIN:http://localhost:4200}
+                allowedMethods:
+                  - GET
+                  - POST
+                  - OPTIONS
+                allowedHeaders:
+                  - Authorization
+                  - X-Negocio-Codigo
+                  - Content-Type
+                maxAge: 3600
+              '[/api/v1/solicitudes/**]':
+                allowedOrigins:
+                  - ${LANDING_ORIGIN:http://localhost:4200}
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - OPTIONS
+                allowedHeaders:
+                  - Authorization
+                  - X-Negocio-Codigo
+                  - Content-Type
+                maxAge: 3600
+              '[/api/v1/pedidos/**]':
+                allowedOrigins:
+                  - ${LANDING_ORIGIN:http://localhost:4200}
+                allowedMethods:
+                  - GET
+                  - PUT
+                  - OPTIONS
+                allowedHeaders:
+                  - Authorization
+                  - X-Negocio-Codigo
+                  - Content-Type
+                maxAge: 3600
+              '[/api/v1/inventario/productos/**]':
+                allowedOrigins:
+                  - ${LANDING_ORIGIN:http://localhost:4200}
+                allowedMethods:
+                  - GET
+                  - POST
+                  - OPTIONS
+                allowedHeaders:
+                  - Authorization
+                  - X-Negocio-Codigo
+                  - Content-Type
+                maxAge: 3600
+              '[/api/v1/inventario/materiales/**]':
+                allowedOrigins:
+                  - ${LANDING_ORIGIN:http://localhost:4200}
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders:
+                  - Authorization
+                  - X-Negocio-Codigo
+                  - Content-Type
+                maxAge: 3600
+              '[/api/v1/clientes/**]':
+                allowedOrigins:
+                  - ${LANDING_ORIGIN:http://localhost:4200}
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders:
+                  - Authorization
+                  - X-Negocio-Codigo
+                  - Content-Type
+                maxAge: 3600
+              '[/api/v1/configuracion/**]':
+                allowedOrigins:
+                  - ${LANDING_ORIGIN:http://localhost:4200}
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders:
+                  - Authorization
+                  - X-Negocio-Codigo
+                  - Content-Type
+                maxAge: 3600
+              '[/api/v1/productos/**]':
+                allowedOrigins:
+                  - ${LANDING_ORIGIN:http://localhost:4200}
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders:
+                  - Authorization
+                  - X-Negocio-Codigo
+                  - Content-Type
+                maxAge: 3600
+              '[/api/v1/categorias/**]':
+                allowedOrigins:
+                  - ${LANDING_ORIGIN:http://localhost:4200}
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders:
+                  - Authorization
+                  - X-Negocio-Codigo
+                  - Content-Type
+                maxAge: 3600
+              '[/api/v1/catalogo/**]':
+                allowedOrigins:
+                  - ${LANDING_ORIGIN:http://localhost:4200}
+                allowedMethods:
+                  - GET
+                  - OPTIONS
+                allowedHeaders:
+                  - X-Negocio-Codigo
+                  - Content-Type
+                maxAge: 3600
+          routes:
+            - id: docs-catalogo-service
+              uri: lb://catalogo-service
+              predicates:
+                - Path=/openapi/catalogo-service
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-clientes-service
+              uri: lb://clientes-service
+              predicates:
+                - Path=/openapi/clientes-service
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-configuracion-service
+              uri: lb://configuracion-service
+              predicates:
+                - Path=/openapi/configuracion-service
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-inventario-materiales-service
+              uri: lb://inventario-materiales-service
+              predicates:
+                - Path=/openapi/inventario-materiales-service
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-inventario-productos-service
+              uri: lb://inventario-productos-service
+              predicates:
+                - Path=/openapi/inventario-productos-service
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-solicitudes-pedidos-service
+              uri: lb://solicitudes-pedidos-service
+              predicates:
+                - Path=/openapi/solicitudes-pedidos-service
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-ventas-service
+              uri: lb://ventas-service
+              predicates:
+                - Path=/openapi/ventas-service
+              filters:
+                - SetPath=/v3/api-docs
+            - id: catalogo-service
+              uri: lb://catalogo-service
+              predicates:
+                - Path=/api/v1/catalogo/**,/api/v1/categorias/**,/api/v1/productos/**
+              filters:
+                - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+            - id: clientes-service
+              uri: lb://clientes-service
+              predicates:
+                - Path=/api/v1/clientes/**,/api/v1/mi-cuenta/**
+              filters:
+                - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+            - id: configuracion-service
+              uri: lb://configuracion-service
+              predicates:
+                - Path=/api/v1/configuracion/**
+              filters:
+                - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+            - id: solicitudes-pedidos-service
+              uri: lb://solicitudes-pedidos-service
+              predicates:
+                - Path=/api/v1/mis-solicitudes/**,/api/v1/solicitudes/**,/api/v1/pedidos/**,/api/v1/pedido-configuracion/**
+              filters:
+                - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+            - id: inventario-productos-service
+              uri: lb://inventario-productos-service
+              predicates:
+                - Path=/api/v1/inventario/productos/**
+              filters:
+                - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+            - id: inventario-materiales-service
+              uri: lb://inventario-materiales-service
+              predicates:
+                - Path=/api/v1/inventario/materiales/**
+              filters:
+                - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+            - id: ventas-service
+              uri: lb://ventas-service
+              predicates:
+                - Path=/api/v1/ventas/**
+              filters:
+                - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    disable-swagger-default-url: true
+    urls:
+      - name: catalogo-service
+        url: /openapi/catalogo-service
+      - name: clientes-service
+        url: /openapi/clientes-service
+      - name: configuracion-service
+        url: /openapi/configuracion-service
+      - name: inventario-materiales-service
+        url: /openapi/inventario-materiales-service
+      - name: inventario-productos-service
+        url: /openapi/inventario-productos-service
+      - name: solicitudes-pedidos-service
+        url: /openapi/solicitudes-pedidos-service
+      - name: ventas-service
+        url: /openapi/ventas-service
